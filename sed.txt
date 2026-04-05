@@ -1,0 +1,10 @@
+# Special Characters
+s/$C3%BC/ü/g
+s/%C3%9F/ß/g
+
+# City Parsing
+s/Neunkirchenn/Neunkirchen,/g
+s/Saarbrückenn/Saarbrücken,/g
+s/Lebachn/Lebach,/g
+s/Hessenn/Hessen,/g
+
