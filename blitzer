@@ -1,18 +1,11 @@
 #!/usr/bin/env bash
 
-# Sondercodes html festlegen
-#
-# %C3%9F = ß
-# %C3%BC = ü
-#
-
 TYPE="blitzeranh%C3%A4nger"
 TYPE_UNPARSED="blitzeranhänger"
 ORT=$1
 KREIS=$2
 
 export LANG=de_DE.UTF-8
-# OUT=( $(curl --silent https://www.blitzer.de/ort/$TYPE-in-$ORT-$KREIS | grep $TYPE_UNPARSED | tr  ,-, \n | cut -d '"' -f 2 | tr -s ' ' '\n' | cut -d ' ' -f 1 | sed --expression='s/%C3%9F/ß/g' | sed --expression='s/Neunkirchenn/Neunkirchen,/g' | sed --expression='s/%C3%BC/ü/g' | sed --expression='s/Saarbrückenn/Saarbrücken,/g' ) )
 
 OUT=( $(curl --silent https://www.blitzer.de/ort/$TYPE-in-$ORT-$KREIS | grep $TYPE_UNPARSED | tr  ,-, \n | cut -d '"' -f 2 | tr -s ' ' '\n' | cut -d ' ' -f 1 | sed -f ./sed.txt ) )
 
